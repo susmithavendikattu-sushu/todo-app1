@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>My Todo App</h1><input id="title" placeholder="Enter task">
+    <button onclick="addTask()">Add</button><ul id="list"></ul><script>
+        async function loadTasks() {const res = await fetch('/api/tasks');
+        const tasks = await res.json();
+        let html = '';
+        for (let t of tasks) html += '<li>' + t.title + '</li>';
+        document.getElementById('list').innerHTML = html;
+        document.getElementById('list').innerHTML = html;
+}
+
+async function addTask() {
+  const title = document.getElementById('title').value;
+  await fetch('/api/tasks', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title })
+  });
+  document.getElementById('title').value = '';
+  loadTasks();
+}
+
+loadTasks();
+    </script>
+</html>
